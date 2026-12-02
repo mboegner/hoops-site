@@ -4,14 +4,14 @@
       "title": "Defensive Calls",
       "label": "See the calls",
       "notes": [
-        { "term": "13", "text": "Our 1-3-1 trap." },
-        { "term": "75", "text": "Our 2-2-1 trap, three-quarter or full court." },
         { "term": "Omaha", "text": "Full-court man-to-man. Everyone." },
         { "term": "Omaha, guarding the inbounder", "text": "Do not guard the inbounder at the start. Take 5 steps back. Take away the strong side, or shade the ball away from their best ball handler." },
         { "term": "Omaha, trapping", "text": "Guards can trap at random: on the sideline in the backcourt, from behind to poke the ball away, or right across half court. Not in the front court." },
         { "term": "Geronimo", "text": "The guards pick up full court. The other three are loosely on a man but ready to help." },
         { "term": "Red (match up)", "text": "Half-court man-to-man." },
-        { "term": "\"Get the Ball!\"", "text": "Steal the ball, or stop the clock while trying to get it." }
+        { "term": "\"Get the Ball!\"", "text": "Steal the ball, or stop the clock while trying to get it." },
+        { "term": "13", "text": "Our 1-3-1 trap." },
+        { "term": "75", "text": "Our 2-2-1 trap, three-quarter or full court." }
       ],
       "plays": []
     },
