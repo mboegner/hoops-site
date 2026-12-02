@@ -1,7 +1,7 @@
 {
   "groups": [
     {
-      "title": "Defense calls",
+      "title": "Defensive Calls",
       "label": "See the calls",
       "notes": [
         { "term": "13", "text": "Our 1-3-1 trap." },
@@ -16,12 +16,13 @@
       "plays": []
     },
     {
-      "title": "Offense calls",
+      "title": "Offensive Calls",
       "label": "See the calls",
       "notes": [
         { "term": "\"Go to work\"", "text": "We call a player's number and that player goes one on one. Everyone else creates space." },
         { "term": "\"Break\"", "text": "The word that starts our inbounds plays." },
-        { "term": "Screens", "text": "Set the screen on the defender, not on your teammate. The cutter waits for the screen, then uses it." }
+        { "term": "\"Stay Connected!\"", "text": "Maintain your spacing a short chest pass away from the ball handler, at an angle not blocked by the defense." },
+        { "term": "\"Blue! Yellow!\"", "text": "Shout any color to signal your teammate for a dribble handoff." }
       ],
       "plays": []
     },
@@ -38,7 +39,7 @@
         { "slug": "tiger-3", "label": "Tiger 3" },
         { "slug": "tiger-4", "label": "Tiger 4" },
         { "slug": "tiger-5", "label": "Tiger 5-away" },
-        { "slug": "shere-khan", "label": "Shere Khan" }
+        { "slug": "shere-khan", "label": "Shere Khan (Tiger Special)" }
       ]
     },
     {

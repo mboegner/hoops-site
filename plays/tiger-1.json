@@ -4,7 +4,7 @@
   "court": "half",
   "level": "youth",
   "goal": "Punish a defender who denies the wing: dribble at them and cut behind.",
-  "options": "Best: 2 on the backdoor. Next: 5 curling down the lane, then 4 at the elbow for the jump shot.",
+  "options": "Best: 2 on the backdoor. Next: 5 cutting down the lane, then 4 at the elbow for the jump shot.",
   "start": { "o1": [260, 345], "o2": [445, 240], "o3": [75, 240], "o4": [320, 230], "o5": [200, 230], "x5": [204, 200] },
   "ball": "o1",
   "steps": [
@@ -25,9 +25,9 @@
       ]
     },
     {
-      "note": "5 waits for the screen, then curls off it and down the right side of the lane, looking for the pass inside.",
+      "note": "5 waits for the screen, then goes past 4 and straight down the right side of the lane, looking for the pass inside.",
       "actions": [
-        { "type": "cut", "player": "o5", "path": [[240, 300], [300, 240], [305, 135]] },
+        { "type": "cut", "player": "o5", "path": [[238, 248], [278, 224], [305, 135]] },
         { "type": "look", "from": "o1", "to": "o5" }
       ]
     },
