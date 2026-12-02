@@ -10,7 +10,7 @@
   "ball": "o3",
   "steps": [
     {
-      "note": "3 fakes a pass to the middle, then hits 5. If 5 is covered, look to 4, then 1. Ball to 4 is the same pattern on the other side.",
+      "note": "3 fakes a pass to the middle, then hits 5. If 5 is covered, look to 4, then 1. If 4 or 5 is fronted, they can always go long for a pass over the top. Ball to 4 is the same pattern on the other side.",
       "actions": [
         { "type": "pass", "from": "o3", "to": "o5" }
       ]

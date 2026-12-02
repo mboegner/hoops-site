@@ -5,7 +5,7 @@
   "level": "youth",
   "goal": "Get the point guard a layup by cutting off the high-post screen.",
   "options": "Best: 1 on the UCLA cut. Next: 5 curling down the lane, then 4 at the elbow for the jump shot.",
-  "start": { "o1": [260, 345], "o2": [445, 240], "o3": [75, 240], "o4": [320, 230], "o5": [200, 230] },
+  "start": { "o1": [260, 345], "o2": [445, 240], "o3": [75, 240], "o4": [320, 230], "o5": [200, 230], "x5": [204, 200] },
   "ball": "o1",
   "steps": [
     {
@@ -23,15 +23,15 @@
       ]
     },
     {
-      "note": "Not there? All at once: 1 clears out to the far wing, 3 fills the top, and 4 sets a screen away for 5.",
+      "note": "Not there? All at once: 1 clears out to the far wing, 3 fills the top, and 4 screens 5's defender (X5). The screen is on the defender, not on 5.",
       "actions": [
         { "type": "cut", "player": "o1", "path": [[190, 100], [75, 240]] },
         { "type": "cut", "player": "o3", "path": [[150, 325], [255, 350]] },
-        { "type": "screen", "player": "o4", "path": [[237, 232]] }
+        { "type": "screen", "player": "o4", "path": [[240, 205]] }
       ]
     },
     {
-      "note": "5 curls off the screen and down the right side of the lane, looking for the pass inside.",
+      "note": "5 waits for the screen, then curls off it and down the right side of the lane, looking for the pass inside.",
       "actions": [
         { "type": "cut", "player": "o5", "path": [[240, 300], [300, 240], [305, 135]] },
         { "type": "look", "from": "o2", "to": "o5" }
@@ -41,7 +41,7 @@
       "note": "4 returns to the elbow for a pass and the elbow jump shot. 5 goes back to the other elbow. We are back in our starting spots and can reverse it from here.",
       "actions": [
         { "type": "cut", "player": "o4", "path": [[320, 230]] },
-        { "type": "cut", "player": "o5", "path": [[262, 165], [200, 230]] },
+        { "type": "cut", "player": "o5", "path": [[275, 225], [200, 230]] },
         { "type": "look", "from": "o2", "to": "o4" }
       ]
     }

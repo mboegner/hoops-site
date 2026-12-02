@@ -1,0 +1,34 @@
+{
+  "name": "Shere Khan",
+  "subtitle": "Start on the blocks, then into Tiger (used to be \"Special\")",
+  "court": "half",
+  "level": "youth",
+  "goal": "Start packed in on the blocks, then break out to our Tiger spots all at once.",
+  "options": "Once we are in our spots, go right into any Tiger play.",
+  "start": { "o1": [260, 345], "o2": [194, 114], "o5": [194, 152], "o3": [326, 114], "o4": [326, 152] },
+  "ball": "o1",
+  "steps": [
+    {
+      "note": "Four players start on the low blocks: a guard and a big on each block. 1 has the ball on top.",
+      "actions": []
+    },
+    {
+      "note": "The guards break to the opposite wings: 2 to the right, 3 to the left. The bigs come up to the elbows.",
+      "actions": [
+        { "type": "cut", "player": "o2", "path": [[350, 60], [445, 240]] },
+        { "type": "cut", "player": "o3", "path": [[170, 180], [75, 240]] },
+        { "type": "cut", "player": "o4", "path": [[320, 230]] },
+        { "type": "cut", "player": "o5", "path": [[200, 230]] }
+      ]
+    },
+    {
+      "note": "Now we are in our Tiger spots. 1 goes right into any Tiger play, to either side.",
+      "actions": [
+        { "type": "look", "from": "o1", "to": "o2" },
+        { "type": "look", "from": "o1", "to": "o3" },
+        { "type": "look", "from": "o1", "to": "o4" },
+        { "type": "look", "from": "o1", "to": "o5" }
+      ]
+    }
+  ]
+}

@@ -107,6 +107,16 @@ html { scroll-behavior: smooth; }
   font-size: 0.9rem;
   font-weight: 500;
 }
+.group-notes {
+  margin: 0 0 16px;
+  padding: 10px 14px 10px 32px;
+  background: var(--panel);
+  border: 1px solid var(--panel-edge);
+  border-radius: 12px;
+  line-height: 1.45;
+}
+.group-notes li + li { margin-top: 6px; }
+.play-group[id] { scroll-margin-top: 12px; }
 .play-group > article {
   margin-bottom: 20px;
   scroll-margin-top: 12px;

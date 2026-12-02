@@ -3,18 +3,25 @@
     {
       "title": "Tiger",
       "subtitle": "1-4 high offense",
+      "notes": [
+        "Every Tiger play can start to either side: to 2 or to 3. Pick a side.",
+        "If 1 is under pressure, 4 or 5 steps out and sets a pick. Screen and roll.",
+        { "term": "\"Go to work\"", "text": "We call a player's number and that player goes one on one. Everyone else creates space." }
+      ],
       "plays": [
         { "slug": "tiger-1", "label": "Tiger 1" },
         { "slug": "tiger-2", "label": "Tiger 2" },
         { "slug": "tiger-3", "label": "Tiger 3" },
         { "slug": "tiger-4", "label": "Tiger 4" },
-        { "slug": "tiger-5", "label": "Tiger 5-away" }
+        { "slug": "tiger-5", "label": "Tiger 5-away" },
+        { "slug": "shere-khan", "label": "Shere Khan" }
       ]
     },
     {
       "title": "Jayhawk",
       "subtitle": "5-out motion",
       "plays": [
+        { "slug": "jayhawk-start", "label": "1-1-3 start" },
         { "slug": "jayhawk", "label": "Pass, cut, fill" }
       ]
     },
@@ -55,6 +62,19 @@
       "plays": [
         { "slug": "red-sea", "label": "Red Sea" }
       ]
+    },
+    {
+      "title": "Defense",
+      "label": "Calls",
+      "notes": [
+        { "term": "13", "text": "Our 1-3-1 trap." },
+        { "term": "75", "text": "Our 2-2-1 trap, three-quarter or full court." },
+        { "term": "Omaha", "text": "Full-court man-to-man. Everyone." },
+        { "term": "Geronimo", "text": "The guards pick up full court. The other three are loosely on a man but ready to help." },
+        { "term": "Red (match up)", "text": "Half-court man-to-man." },
+        { "term": "Get the ball", "text": "Steal the ball, or stop the clock while trying to get it." }
+      ],
+      "plays": []
     }
   ]
 }

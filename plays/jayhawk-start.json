@@ -1,0 +1,45 @@
+{
+  "name": "Jayhawk start",
+  "subtitle": "1-1-3 set into a pick and roll",
+  "court": "half",
+  "level": "youth",
+  "goal": "Start with a pick and roll for the point guard. If nothing is there, get into five out.",
+  "options": "Best: 1 shoots off the screen. Next: the open player: 4 rolling, 5 under the basket, or a corner. Nothing? Five out.",
+  "start": { "o1": [260, 350], "o4": [260, 240], "o5": [260, 130], "o2": [478, 72], "o3": [42, 72] },
+  "ball": "o1",
+  "steps": [
+    {
+      "note": "We start in a 1-1-3: 1 on top, 4 at the free throw line, 5 under the basket, and 2 and 3 wide in the corners, outside the three-point line. 4 comes up and sets a screen for 1.",
+      "actions": [
+        { "type": "screen", "player": "o4", "path": [[305, 270], [296, 322]] }
+      ]
+    },
+    {
+      "note": "Pick and roll: 1 dribbles off the screen and 4 rolls to the basket. 5 carves out space in the paint and calls for the ball.",
+      "actions": [
+        { "type": "dribble", "player": "o1", "path": [[345, 372], [352, 262]] },
+        { "type": "cut", "player": "o4", "path": [[318, 255], [300, 160]] },
+        { "type": "cut", "player": "o5", "path": [[232, 122]] }
+      ]
+    },
+    {
+      "note": "1 looks to shoot first. No shot? Find the open player: 4 on the roll, 5 under the basket, or 2 and 3 in the corners.",
+      "actions": [
+        { "type": "look", "from": "o1", "to": "o4" },
+        { "type": "look", "from": "o1", "to": "o5" },
+        { "type": "look", "from": "o1", "to": "o2" },
+        { "type": "look", "from": "o1", "to": "o3" }
+      ]
+    },
+    {
+      "note": "Nothing there? Get into five out: 1 takes the ball back on top, 2 and 3 come up to the wings, and 4 and 5 go out to the corners. Now run pass, cut, fill.",
+      "actions": [
+        { "type": "dribble", "player": "o1", "path": [[260, 345]] },
+        { "type": "cut", "player": "o2", "path": [[445, 240]] },
+        { "type": "cut", "player": "o3", "path": [[75, 240]] },
+        { "type": "cut", "player": "o4", "path": [[395, 150], [478, 72]] },
+        { "type": "cut", "player": "o5", "path": [[125, 130], [42, 72]] }
+      ]
+    }
+  ]
+}

@@ -5,6 +5,7 @@
   "level": "youth",
   "goal": "Keep screening and cutting until someone gets a layup or an open elbow jump shot.",
   "options": "Best: the flex cutter at the block. Next: the screener popping up to the elbow. Nothing? Reverse it and run it the other way.",
+  "versus": "Man-to-man defense",
   "start": { "o1": [325, 268], "o2": [195, 268], "o5": [322, 118], "o4": [478, 72], "o3": [42, 72] },
   "ball": "o1",
   "steps": [
