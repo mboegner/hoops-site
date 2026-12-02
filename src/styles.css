@@ -18,6 +18,7 @@
 }
 
 * { box-sizing: border-box; }
+[hidden] { display: none !important; }
 
 body {
   margin: 0;
@@ -95,17 +96,76 @@ html { scroll-behavior: smooth; }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 
 .play-group { margin-top: 28px; }
-.play-group > h2 {
+
+/* The section's title bar stays at the top of the screen while its plays
+   scroll underneath, so it is always clear which set is on screen. */
+.group-bar {
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 54px;
   margin: 0 0 12px;
-  padding-bottom: 6px;
+  padding: 6px 0;
+  background: var(--bg);
   border-bottom: 2px solid var(--accent);
-  font-size: 1.25rem;
 }
-.play-group > h2 small {
+.is-collapsed .group-bar { margin-bottom: 0; }
+.group-bar h2 {
+  flex: 1;
+  min-width: 0;
+  margin: 0;
+  font-size: 1.25rem;
+  line-height: 1.25;
+}
+.group-bar h2 small {
   margin-left: 10px;
   color: var(--muted);
   font-size: 0.9rem;
   font-weight: 500;
+  white-space: nowrap;
+}
+.bar-btn {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 44px;
+  min-height: 40px;
+  padding: 4px 12px;
+  border: 1px solid var(--panel-edge);
+  border-radius: 10px;
+  background: #222b3d;
+  color: var(--text);
+  font: inherit;
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+.bar-btn[aria-expanded="true"]:not(.bar-collapse) { border-color: var(--accent); }
+/* Chevron: points down while the section is open, right when it is folded. */
+.bar-collapse::before {
+  content: "";
+  width: 9px;
+  height: 9px;
+  border-right: 2.5px solid currentColor;
+  border-bottom: 2.5px solid currentColor;
+  transform: translateY(-2px) rotate(45deg);
+}
+.bar-collapse[aria-expanded="false"]::before { transform: translateX(-2px) rotate(-45deg); }
+.group-notes.bar-drop {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  max-height: 60vh;
+  margin: 6px 0 0;
+  overflow: auto;
+  font-size: 1rem;
+  font-weight: 400;
+  box-shadow: 0 14px 30px rgba(0, 0, 0, 0.55);
 }
 .group-notes {
   margin: 0 0 16px;
@@ -116,10 +176,9 @@ html { scroll-behavior: smooth; }
   line-height: 1.45;
 }
 .group-notes li + li { margin-top: 6px; }
-.play-group[id] { scroll-margin-top: 12px; }
-.play-group > article {
+.group-body > article {
   margin-bottom: 20px;
-  scroll-margin-top: 12px;
+  scroll-margin-top: 68px; /* clear the sticky title bar */
 }
 
 /* ---------- player ---------- */
@@ -304,7 +363,7 @@ html { scroll-behavior: smooth; }
   color: #1a1000;
 }
 
-.bp-btn:focus-visible, .bp-step:focus-visible, .chip:focus-visible {
+.bp-btn:focus-visible, .bp-step:focus-visible, .chip:focus-visible, .bar-btn:focus-visible {
   outline: 3px solid #7fb3ff;
   outline-offset: 2px;
 }

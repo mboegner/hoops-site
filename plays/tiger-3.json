@@ -5,7 +5,7 @@
   "level": "youth",
   "goal": "A classic pick and roll: 2 and 4 play a two-man game on the wing.",
   "options": "Best: 4 on the roll, or 2 scoring off the screen. Nothing? Reverse it and try again.",
-  "start": { "o1": [260, 345], "o2": [445, 240], "o3": [75, 240], "o4": [320, 230], "o5": [200, 230] },
+  "start": { "o1": [260, 345], "o2": [445, 240], "o3": [75, 240], "o4": [320, 230], "o5": [200, 230], "x2": [420, 214] },
   "ball": "o1",
   "steps": [
     {
@@ -15,9 +15,9 @@
       ]
     },
     {
-      "note": "4 sprints out and screens 2's defender on the inside, between 2 and the basket.",
+      "note": "4 sprints out and screens 2's defender (X2) on the inside, between 2 and the basket.",
       "actions": [
-        { "type": "screen", "player": "o4", "path": [[408, 222]] }
+        { "type": "screen", "player": "o4", "path": [[360, 250], [392, 232]] }
       ]
     },
     {

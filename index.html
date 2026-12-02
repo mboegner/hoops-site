@@ -35,6 +35,87 @@
       if (group.subtitle) make('small', '', title, group.subtitle);
     }
 
+    function notesList(parent, notes, cls) {
+      const list = make('ul', cls, parent);
+      for (const note of notes) {
+        const item = make('li', '', list);
+        if (note.term) make('strong', '', item, `${note.term}: `);
+        item.append(note.text || note);
+      }
+      return list;
+    }
+
+    // One section per group. Its title bar sticks to the top of the screen
+    // while the section is being scrolled, and can fold the section away.
+    const groups = new Map(); // section element -> { open(), sync() }
+    function buildSection(group, notes) {
+      const section = make('section', 'play-group', feed);
+      section.id = `group-${group.title.toLowerCase().replace(/[^a-z0-9]+/g, '-')}`;
+      const bar = make('header', 'group-bar', section);
+      groupTitle(bar, group);
+      const body = make('div', 'group-body', section);
+      body.id = `${section.id}-body`;
+      const flowNotes = notes.length ? notesList(body, notes, 'group-notes') : null;
+
+      // The group's reminders scroll away with the page, so the bar offers
+      // them again in a drop-down once they are out of sight.
+      let tips = null;
+      let drop = null;
+      if (flowNotes && group.plays.length) {
+        tips = make('button', 'bar-btn', bar, 'Reminders');
+        tips.type = 'button';
+        tips.hidden = true;
+        drop = notesList(bar, notes, 'group-notes bar-drop');
+        drop.id = `${section.id}-reminders`;
+        tips.setAttribute('aria-controls', drop.id);
+      }
+      const showDrop = (show) => {
+        if (!drop) return;
+        drop.hidden = !show;
+        tips.setAttribute('aria-expanded', String(show));
+      };
+      showDrop(false);
+      if (tips) tips.addEventListener('click', () => showDrop(drop.hidden));
+
+      const toggle = make('button', 'bar-btn bar-collapse', bar);
+      toggle.type = 'button';
+      toggle.setAttribute('aria-controls', body.id);
+      const setOpen = (open) => {
+        body.hidden = !open;
+        section.classList.toggle('is-collapsed', !open);
+        toggle.setAttribute('aria-expanded', String(open));
+        toggle.setAttribute('aria-label', `${open ? 'Collapse' : 'Expand'} ${group.title}`);
+        if (!open) {
+          showDrop(false);
+          for (const holder of body.querySelectorAll('article')) players.get(holder.id).stop();
+          // Folding a section we are part-way through would leave the screen
+          // somewhere further down the page; stay with the bar instead.
+          if (section.getBoundingClientRect().top < 0) section.scrollIntoView({ behavior: 'instant' });
+        }
+        queueUpdate();
+      };
+      setOpen(true);
+      toggle.addEventListener('click', () => setOpen(body.hidden));
+
+      groups.set(section, {
+        open: () => { if (body.hidden) setOpen(true); },
+        sync() {
+          if (!tips) return;
+          const hiddenAbove = body.hidden || flowNotes.getBoundingClientRect().bottom < bar.getBoundingClientRect().bottom;
+          tips.hidden = !hiddenAbove;
+          if (!hiddenAbove) showDrop(false);
+        },
+      });
+      return { section, body };
+    }
+
+    // Open the section an element is in (a play, or the section itself).
+    function reveal(id) {
+      const target = id && document.getElementById(id);
+      if (target) groups.get(target.closest('.play-group'))?.open();
+      return target;
+    }
+
     // Autoplay the one play whose court sits in the middle of the screen.
     // Each player ignores this once the viewer has pressed one of its buttons.
     let queued = false;
@@ -53,6 +134,7 @@
         }
       }
       for (const player of players.values()) player.setCentered(player === best);
+      for (const group of groups.values()) group.sync();
     }
     function queueUpdate() {
       if (!queued) {
@@ -76,27 +158,17 @@
           make('span', 'menu-empty', row, 'No plays yet');
           continue;
         }
-        const section = make('section', 'play-group', feed);
-        groupTitle(section, group);
-        if (notes.length) {
-          // Reminders that apply to the whole group. A string, or { term, text }.
-          const list = make('ul', 'group-notes', section);
-          for (const note of notes) {
-            const item = make('li', '', list);
-            if (note.term) make('strong', '', item, `${note.term}: `);
-            item.append(note.text || note);
-          }
-        }
-        if (!group.plays.length) {
-          // A group with only notes (the defense calls): link the menu to the section itself.
-          section.id = group.title.toLowerCase().replace(/[^a-z0-9]+/g, '-');
-          const chip = make('a', 'chip', row, group.label || group.title);
-          chip.href = `#${section.id}`;
-        }
+        const { section, body } = buildSection(group, notes);
+        const link = (label, id) => {
+          const chip = make('a', 'chip', row, label);
+          chip.href = `#${id}`;
+          chip.addEventListener('click', () => reveal(id));
+        };
+        // A group with only notes (the calls): link the menu to the section itself.
+        if (!group.plays.length) link(group.label || group.title, section.id);
         for (const entry of group.plays) {
-          const chip = make('a', 'chip', row, entry.label);
-          chip.href = `#${entry.slug}`;
-          const holder = make('article', '', section);
+          link(entry.label, entry.slug);
+          const holder = make('article', '', body);
           holder.id = entry.slug;
           players.set(entry.slug, mountPlayer(holder, bySlug.get(entry.slug)));
         }
@@ -107,8 +179,9 @@
       // &step=2 opens it on that step and &t=<seconds> picks a moment in it.
       const query = new URLSearchParams(location.search);
       const wanted = query.get('play') || location.hash.slice(1);
-      const target = wanted && document.getElementById(wanted);
+      const target = reveal(wanted);
       if (target) target.scrollIntoView();
+      addEventListener('hashchange', () => reveal(location.hash.slice(1))?.scrollIntoView());
       if (players.has(wanted)) {
         if (query.has('step')) players.get(wanted).seek(Number(query.get('step')) - 1, Number(query.get('t') || 0));
       }

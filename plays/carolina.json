@@ -19,10 +19,11 @@
       ]
     },
     {
-      "note": "2 dribbles to the wing. 1 fills backwards behind the ball for the reversal. No long passes across the top.",
+      "note": "2 dribbles to the wing. 1 fills backwards behind the ball for the reversal. No long passes across the top. 3 in the far corner: look to flash to the basket or the short corner for a pass across.",
       "actions": [
         { "type": "dribble", "player": "o2", "path": [[438, 258]] },
-        { "type": "cut", "player": "o1", "path": [[305, 378]] }
+        { "type": "cut", "player": "o1", "path": [[305, 378]] },
+        { "type": "look", "from": "o2", "to": "o3" }
       ]
     },
     {

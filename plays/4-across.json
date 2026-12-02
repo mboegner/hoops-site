@@ -16,12 +16,12 @@
       ]
     },
     {
-      "note": "On the catch: 1 angle-cuts to the sideline at half court. 2 angle-cuts to the right side of the center circle. 4 comes up to the first sideline mark and stays back for the reversal. 3 steps in behind the ball as the safety.",
+      "note": "On the catch: 1 angle-cuts to the sideline at half court. 2 angle-cuts to the right side of the center circle. 4 comes in toward the key and stays back for the reversal. 3 steps into the middle of the key as the safety.",
       "actions": [
         { "type": "cut", "player": "o1", "path": [[470, 480]] },
         { "type": "cut", "player": "o2", "path": [[312, 468]] },
-        { "type": "cut", "player": "o4", "path": [[60, 600]] },
-        { "type": "cut", "player": "o3", "path": [[170, 800]] }
+        { "type": "cut", "player": "o4", "path": [[150, 648]] },
+        { "type": "cut", "player": "o3", "path": [[262, 800]] }
       ]
     },
     {
@@ -31,9 +31,10 @@
       ]
     },
     {
-      "note": "The backup is always there: 5 passes back to 3.",
+      "note": "The backup is always there: 5 passes back to 3. If 3 is covered, 5 can pass straight to 4.",
       "actions": [
-        { "type": "pass", "from": "o5", "to": "o3" }
+        { "type": "pass", "from": "o5", "to": "o3" },
+        { "type": "look", "from": "o5", "to": "o4" }
       ]
     },
     {

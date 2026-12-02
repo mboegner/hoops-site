@@ -1,0 +1,35 @@
+{
+  "name": "Top Gun",
+  "subtitle": "Press break",
+  "court": "full",
+  "level": "youth",
+  "goal": "Get 1 the ball at the elbow off 2's screen, then find the flash in the middle.",
+  "options": "First: 4 or 5 at half court right away, before the press is set. Next: 1 at the elbow, then 5 flashing back. 1 and 2 covered? The ball-side player at half court flashes down for the ball.",
+  "versus": "2-2-1 trap or a full-court zone press",
+  "start": { "o3": [300, 900], "o2": [195, 690], "o1": [325, 690], "o4": [60, 440], "o5": [460, 440] },
+  "ball": "o3",
+  "steps": [
+    {
+      "note": "4 and 5 start at half court. If one of them is open right away, 3 throws it there before the press is set. If not, 2 screens for 1.",
+      "actions": [
+        { "type": "screen", "player": "o2", "path": [[287, 700]] },
+        { "type": "look", "from": "o3", "to": "o4" },
+        { "type": "look", "from": "o3", "to": "o5" }
+      ]
+    },
+    {
+      "note": "1 comes off the screen to the elbow, not all the way back to the baseline. 3 passes to 1.",
+      "actions": [
+        { "type": "cut", "player": "o1", "path": [[292, 775], [205, 715]] },
+        { "type": "pass", "from": "o3", "to": "o1" }
+      ]
+    },
+    {
+      "note": "When 1 catches it, 5 on the weak side flashes diagonally back toward 1, about half way, to get open.",
+      "actions": [
+        { "type": "cut", "player": "o5", "path": [[332, 577]] },
+        { "type": "look", "from": "o1", "to": "o5" }
+      ]
+    }
+  ]
+}

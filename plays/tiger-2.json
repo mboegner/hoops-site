@@ -5,7 +5,7 @@
   "level": "youth",
   "goal": "Get the point guard a layup by cutting off the high-post screen.",
   "options": "Best: 1 on the UCLA cut. Next: 5 curling down the lane, then 4 at the elbow for the jump shot.",
-  "start": { "o1": [260, 345], "o2": [445, 240], "o3": [75, 240], "o4": [320, 230], "o5": [200, 230], "x5": [204, 200] },
+  "start": { "o1": [260, 345], "o2": [445, 240], "o3": [75, 240], "o4": [320, 230], "o5": [200, 230], "x5": [204, 200], "x1": [250, 308] },
   "ball": "o1",
   "steps": [
     {
@@ -15,10 +15,11 @@
       ]
     },
     {
-      "note": "4 screens for 1. 1 cuts hard off 4's shoulder to the block. That is the UCLA cut. 2 looks for the layup pass.",
+      "note": "4 screens 1's defender (X1). 1 cuts hard off 4's shoulder to the block. That is the UCLA cut. 2 looks for the layup pass.",
       "actions": [
-        { "type": "screen", "player": "o4", "path": [[328, 250]] },
-        { "type": "cut", "player": "o1", "path": [[437, 240], [325, 118]] },
+        { "type": "screen", "player": "o4", "path": [[350, 236], [328, 250]] },
+        { "type": "cut", "player": "o1", "path": [[348, 268], [372, 244], [325, 118]] },
+        { "type": "cut", "player": "x1", "path": [[290, 274]] },
         { "type": "look", "from": "o2", "to": "o1" }
       ]
     },
@@ -33,7 +34,7 @@
     {
       "note": "5 waits for the screen, then curls off it and down the right side of the lane, looking for the pass inside.",
       "actions": [
-        { "type": "cut", "player": "o5", "path": [[240, 300], [300, 240], [305, 135]] },
+        { "type": "cut", "player": "o5", "path": [[230, 266], [288, 236], [305, 135]] },
         { "type": "look", "from": "o2", "to": "o5" }
       ]
     },

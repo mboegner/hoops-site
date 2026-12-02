@@ -19,11 +19,12 @@
       ]
     },
     {
-      "note": "1 drives straight up the court right away. 3 trails behind 1 so there is always a pass back. 2 stays near the middle, connected to the play.",
+      "note": "1 drives straight up the court right away. 3 trails behind 1 so there is always a pass back. 2 stays near the middle, connected to the play. 4 comes back to stay connected too: only 5 to 10 feet behind the defender on that side.",
       "actions": [
         { "type": "dribble", "player": "o1", "path": [[125, 535]] },
         { "type": "cut", "player": "o3", "path": [[200, 650]] },
-        { "type": "cut", "player": "x1", "path": [[195, 566]] }
+        { "type": "cut", "player": "x1", "path": [[195, 566]] },
+        { "type": "cut", "player": "o4", "path": [[65, 380]] }
       ]
     },
     {

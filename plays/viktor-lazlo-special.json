@@ -1,0 +1,42 @@
+{
+  "name": "Viktor Lazlo Special",
+  "subtitle": "Sideline inbound play: screen for the inbounder",
+  "court": "full",
+  "level": "youth",
+  "goal": "Make it look like Viktor Lazlo, then spring the inbounder for a layup.",
+  "options": "First pass: 4 or 5. Then 3 cutting to the basket off 1's screen.",
+  "start": { "o3": [-2, 460], "o1": [70, 560], "o2": [70, 360], "o5": [125, 460], "o4": [245, 460] },
+  "ball": "o3",
+  "steps": [
+    {
+      "note": "Same start as Viktor Lazlo. On \"break\", 2 screens for 1, and 5 screens away for 4.",
+      "actions": [
+        { "type": "screen", "player": "o2", "path": [[92, 524]] },
+        { "type": "screen", "player": "o5", "path": [[208, 462]] }
+      ]
+    },
+    {
+      "note": "1 runs up the sideline like the full-court run, but it is a fake. 4 comes off 5's screen and 3 passes to 4.",
+      "actions": [
+        { "type": "cut", "player": "o1", "path": [[38, 525], [42, 392]] },
+        { "type": "cut", "player": "o4", "path": [[205, 405], [165, 420], [128, 452]] },
+        { "type": "pass", "from": "o3", "to": "o4" }
+      ]
+    },
+    {
+      "note": "1 turns right around and sets a screen for 3, about where 1 would normally catch the ball. 3 steps onto the court.",
+      "actions": [
+        { "type": "screen", "player": "o1", "path": [[46, 412]] },
+        { "type": "cut", "player": "o3", "path": [[24, 454]] }
+      ]
+    },
+    {
+      "note": "3 is off to the races: off 1's screen and straight to the basket. 4 hits 3 on the run for the layup.",
+      "passTiming": "together",
+      "actions": [
+        { "type": "cut", "player": "o3", "path": [[96, 428], [112, 330], [246, 116]] },
+        { "type": "pass", "from": "o4", "to": "o3" }
+      ]
+    }
+  ]
+}
