@@ -24,17 +24,17 @@
       ]
     },
     {
-      "note": "1 turns right around and sets a screen for 3, about where 1 would normally catch the ball. 3 steps onto the court.",
+      "note": "1 turns right around and sets a screen facing 3, about where 1 would normally catch the ball. 3 steps onto the court.",
       "actions": [
-        { "type": "screen", "player": "o1", "path": [[46, 412]] },
+        { "type": "screen", "player": "o1", "path": [[105, 392], [76, 415]] },
         { "type": "cut", "player": "o3", "path": [[24, 454]] }
       ]
     },
     {
-      "note": "3 is off to the races: off 1's screen and straight to the basket. 4 hits 3 on the run for the layup.",
+      "note": "3 is off to the races: past 1's screen on the sideline side and straight to the basket. 4 hits 3 on the run for the layup.",
       "passTiming": "together",
       "actions": [
-        { "type": "cut", "player": "o3", "path": [[96, 428], [112, 330], [246, 116]] },
+        { "type": "cut", "player": "o3", "path": [[36, 410], [80, 330], [246, 116]] },
         { "type": "pass", "from": "o4", "to": "o3" }
       ]
     }
