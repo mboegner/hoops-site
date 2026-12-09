@@ -34,9 +34,25 @@ body {
   padding: 20px 16px 48px;
 }
 
-.page > h1 {
-  font-size: 1.5rem;
-  margin: 0 0 14px;
+.masthead {
+  margin: 8px 0 24px;
+  text-align: center;
+}
+.masthead h1 {
+  margin: 0 0 16px;
+  font-size: clamp(1.9rem, 6vw, 3rem);
+  font-weight: 800;
+  line-height: 1.1;
+  letter-spacing: -0.01em;
+}
+.masthead h1 span { white-space: nowrap; } /* if it wraps, break after "Playbook:" */
+.masthead img {
+  display: block;
+  width: 150px;
+  height: auto;
+  margin: 0 auto;
+  border-radius: 22px;
+  box-shadow: 0 10px 34px rgba(20, 170, 95, 0.35);
 }
 
 .status { color: var(--muted); }
@@ -81,7 +97,7 @@ body {
   border: 1px solid var(--panel-edge);
   border-radius: 999px;
   background: #222b3d;
-  white-space: nowrap;
+  max-width: 100%; /* a long play name wraps inside its card instead of spilling out */
   color: var(--text);
   font: inherit;
   font-weight: 600;
