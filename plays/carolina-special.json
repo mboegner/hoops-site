@@ -1,0 +1,78 @@
+{
+  "name": "Carolina Special",
+  "subtitle": "Zone offense: flood the corner, reverse, flood the other one",
+  "court": "half",
+  "level": "youth",
+  "goal": "Flood the corner like Carolina, then reverse it fast and run the same cuts on the other side before the zone can match up.",
+  "options": "Best: 1 at the elbow or 5 in the short corner. Not there: back out to 2, swing it, and run it again on the other side.",
+  "versus": "1-3-1 zone, including when we get trapped",
+  "start": {
+    "o1": [185, 342], "o2": [335, 342], "o3": [42, 72], "o4": [478, 72], "o5": [260, 240],
+    "x1": [260, 298], "x2": [150, 222], "x3": [372, 222], "x4": [260, 102], "x5": [260, 188]
+  },
+  "ball": "o1",
+  "steps": [
+    {
+      "note": "Same start and spacing as Carolina. 1 passes to 2.",
+      "actions": [
+        { "type": "pass", "from": "o1", "to": "o2" }
+      ]
+    },
+    {
+      "note": "2 dribbles to the wing. 1 fills backwards behind the ball.",
+      "actions": [
+        { "type": "dribble", "player": "o2", "path": [[438, 258]] },
+        { "type": "cut", "player": "o1", "path": [[305, 378]] }
+      ]
+    },
+    {
+      "note": "2 passes to 4 in the corner. Here is the change: 1, the weak-side guard, flashes to the ball-side elbow. 5 dives from the nail to the block.",
+      "actions": [
+        { "type": "pass", "from": "o2", "to": "o4" },
+        { "type": "cut", "player": "o5", "path": [[305, 180], [328, 118]] },
+        { "type": "cut", "player": "o1", "path": [[322, 236]] }
+      ]
+    },
+    {
+      "note": "3 comes up from the far corner to the top of the key: our safety if we turn it over. 5 slides out to the short corner, almost on the baseline, and faces the court to see everything. 4 reads it: 5, 1, or back out to 2.",
+      "actions": [
+        { "type": "cut", "player": "o3", "path": [[60, 290], [250, 375]] },
+        { "type": "cut", "player": "o5", "path": [[392, 66]] },
+        { "type": "look", "from": "o4", "to": "o5" },
+        { "type": "look", "from": "o4", "to": "o1" },
+        { "type": "look", "from": "o4", "to": "o2" }
+      ]
+    },
+    {
+      "note": "Reverse it: 4 passes back out to 2. On the pass, 1 cuts from the elbow to the weak-side corner, 5 cuts to the free-throw line, and 3 slides over to the guard spot.",
+      "actions": [
+        { "type": "pass", "from": "o4", "to": "o2" },
+        { "type": "cut", "player": "o1", "path": [[318, 160], [200, 120], [42, 72]] },
+        { "type": "cut", "player": "o5", "path": [[340, 200], [260, 240]] },
+        { "type": "cut", "player": "o3", "path": [[185, 342]] }
+      ]
+    },
+    {
+      "note": "2 swings it to 3. We have switched spots, but it is the Carolina start again. The quick movement breaks up the zone's match-ups.",
+      "actions": [
+        { "type": "pass", "from": "o2", "to": "o3" }
+      ]
+    },
+    {
+      "note": "3 dribbles to the wing. 2 fills backwards behind the ball.",
+      "actions": [
+        { "type": "dribble", "player": "o3", "path": [[82, 258]] },
+        { "type": "cut", "player": "o2", "path": [[330, 362], [215, 378]] }
+      ]
+    },
+    {
+      "note": "3 passes to 1 in the corner. Same cuts, other side: 2, the weak-side guard, flashes to the elbow. 5 dives to the block and out to the short corner. 4 comes up to the top of the key.",
+      "actions": [
+        { "type": "pass", "from": "o3", "to": "o1" },
+        { "type": "cut", "player": "o2", "path": [[198, 236]] },
+        { "type": "cut", "player": "o5", "path": [[212, 170], [185, 95], [128, 66]] },
+        { "type": "cut", "player": "o4", "path": [[460, 290], [270, 372]] }
+      ]
+    }
+  ]
+}

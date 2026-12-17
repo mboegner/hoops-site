@@ -1,0 +1,57 @@
+{
+  "name": "Wildcat",
+  "subtitle": "Press break: two screens from 5",
+  "court": "full",
+  "level": "youth",
+  "goal": "5 sets two quick screens to get 1 and 2 open. Catch it and go.",
+  "options": "First: 1 or 2 off the screens, then fast break. Safety: 4 in the strong-side corner, right back to 3.",
+  "start": { "o3": [300, 900], "o5": [200, 740], "o1": [48, 848], "o2": [95, 585], "o4": [445, 470] },
+  "ball": "o3",
+  "steps": [
+    {
+      "note": "5 starts on the second lane mark, weak side. On \"break\", 5 screens and 1 comes off it from the weak-side corner toward the ball. 5 barely moves.",
+      "actions": [
+        { "type": "screen", "player": "o5", "path": [[190, 748]] },
+        { "type": "cut", "player": "o1", "path": [[165, 800], [372, 778]] },
+        { "type": "look", "from": "o3", "to": "o1" }
+      ]
+    },
+    {
+      "note": "Right away, 5 takes a couple of steps to the elbow, faces down the court and sets a second screen.",
+      "actions": [
+        { "type": "screen", "player": "o5", "path": [[202, 702]] }
+      ]
+    },
+    {
+      "note": "2 curls off 5's screen on the ball side and comes toward 3, looking for the pass at the foul line. 1 and 2 are the first targets. If either one catches it, we go: fast break.",
+      "actions": [
+        { "type": "cut", "player": "o2", "path": [[185, 592], [234, 640], [248, 716]] },
+        { "type": "look", "from": "o3", "to": "o2" },
+        { "type": "look", "from": "o3", "to": "o1" }
+      ]
+    },
+    {
+      "note": "Neither one open? 1 keeps going up the right side and 2 goes straight up the middle. 4 flashes from half court straight back to the strong-side corner, and 3 passes to 4.",
+      "actions": [
+        { "type": "cut", "player": "o1", "path": [[392, 535]] },
+        { "type": "cut", "player": "o2", "path": [[262, 530]] },
+        { "type": "cut", "player": "o4", "path": [[460, 815]] },
+        { "type": "pass", "from": "o3", "to": "o4" }
+      ]
+    },
+    {
+      "note": "4 is the safety valve. 3 steps in, and 4 passes right back to 3.",
+      "actions": [
+        { "type": "cut", "player": "o3", "path": [[318, 852]] },
+        { "type": "pass", "from": "o4", "to": "o3" }
+      ]
+    },
+    {
+      "note": "5 has stayed near the elbow, working to get open. 3 chooses: pass to 5, or dribble up the court.",
+      "actions": [
+        { "type": "cut", "player": "o5", "path": [[240, 678]] },
+        { "type": "look", "from": "o3", "to": "o5" }
+      ]
+    }
+  ]
+}

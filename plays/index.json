@@ -59,7 +59,8 @@
       "plays": [
         { "slug": "arizona", "label": "Arizona" },
         { "slug": "duke", "label": "Duke" },
-        { "slug": "carolina", "label": "Carolina" }
+        { "slug": "carolina", "label": "Carolina" },
+        { "slug": "carolina-special", "label": "Carolina Special" }
       ]
     },
     {
@@ -76,7 +77,8 @@
         { "slug": "4-across", "label": "4-Across" },
         { "slug": "4-across-screen", "label": "4-Across: screen for 1" },
         { "slug": "top-gun", "label": "Top Gun" },
-        { "slug": "kentucky", "label": "Kentucky" }
+        { "slug": "kentucky", "label": "Kentucky" },
+        { "slug": "wildcat", "label": "Wildcat" }
       ]
     },
     {
